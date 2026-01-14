@@ -65,6 +65,9 @@ function devServerPlugin() {
                     host: HOST || "0.0.0.0",
                     port: parseInt(PORT || "3000", 10),
                     open: true,
+                    proxy: {
+                        '/api': 'http://localhost:4001',
+                    },
                     ...(https &&
                         SSL_CRT_FILE &&
                         SSL_KEY_FILE && {
